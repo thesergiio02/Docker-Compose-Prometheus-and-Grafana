@@ -132,3 +132,13 @@ services:
       - monitor-net
     labels:
       org.label-schema.group: "monitoring"
+
+# Añadido para la práctica P16: Servidor Web Nginx
+  nginx_web:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx_html:/usr/share/nginx/html
+    networks:
+      - monitor-net  # Asegúrate de usar la misma red que tenga el archivo original
